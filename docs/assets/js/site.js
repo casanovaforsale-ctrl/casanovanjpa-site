@@ -13,6 +13,10 @@
     // Meta (Facebook) Pixel ID from Events Manager, for measuring ads. It
     // loads only after a visitor accepts cookies. Leave empty to turn it off.
     metaPixelId: "",
+    // Google Ads tag, for counting Cal.com bookings that came from ads. It
+    // loads with Google Analytics, only after a visitor accepts cookies, and
+    // passes the ad click on to cal.com so the booking can be credited.
+    adsId: "AW-18209797562",
     email: "casanovaforsale@gmail.com"
   };
 
@@ -49,16 +53,21 @@
   }
   function loadAnalytics() {
     loadPixel();
-    if (!CONFIG.gaId || window.__gaLoaded) return;
+    var first = CONFIG.gaId || CONFIG.adsId;
+    if (!first || window.__gaLoaded) return;
     window.__gaLoaded = true;
     var s = document.createElement("script");
     s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.gaId;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + first;
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", CONFIG.gaId);
+    // Booking links go to cal.com; carry the visit across so a booking made
+    // there is credited to the ad click that brought the visitor here.
+    window.gtag("set", "linker", { domains: ["cal.com"] });
+    if (CONFIG.gaId) window.gtag("config", CONFIG.gaId);
+    if (CONFIG.adsId) window.gtag("config", CONFIG.adsId);
   }
   var consent = store.get("cg-cookies");
   var banner = $("#cookie");
