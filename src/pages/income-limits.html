@@ -1,0 +1,218 @@
+<!--meta {
+  "path": "nj-first-time-home-buyer-income-limits/",
+  "title": "NJ First-Time Home Buyer Income Limits 2026 (NJHMFA, by County) - Nicholas Rodriguez Jr.",
+  "crumb": "NJ income limits 2026",
+  "image": "keys.webp",
+  "updated": "2026-12-28",
+  "keywords": "NJ first time home buyer income limits, NJHMFA income limits 2026, NJHMFA purchase price limits 2026, New Jersey first time home buyer income limit by county, Camden County first time home buyer income limit, Burlington County first time home buyer income limit, NJHMFA down payment assistance 2026, Urban Target Area income limits NJ",
+  "description": "NJHMFA's 2026 first-time home buyer income limits for every New Jersey county: $134,600 for 1-2 people and $154,790 for 3+ in South Jersey, higher in Urban Target Areas. Plus purchase price limits and down payment help.",
+  "faq": true,
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": "https://casanovanjpa.com/nj-first-time-home-buyer-income-limits/#article",
+      "headline": "New Jersey first-time home buyer income limits for 2026, by county",
+      "description": "NJHMFA's 2026 first-time home buyer income limits and purchase price limits for every New Jersey county, with Urban Target Area limits and down payment assistance amounts.",
+      "url": "https://casanovanjpa.com/nj-first-time-home-buyer-income-limits/",
+      "mainEntityOfPage": "https://casanovanjpa.com/nj-first-time-home-buyer-income-limits/",
+      "image": "https://casanovanjpa.com/assets/img/keys.webp",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en-US",
+      "author": {"@id": "https://casanovanjpa.com/#nicholas-rodriguez-jr"},
+      "publisher": {"@id": "https://casanovanjpa.com/#nicholas-rodriguez-jr"},
+      "citation": "https://www.nj.gov/dca/hmfa/homebuyers-and-renters/docs/FTHB-ConsumerFactSheet.pdf",
+      "about": [
+        {"@type": "Thing", "name": "NJHMFA First-Time Homebuyer Mortgage Program"},
+        {"@type": "Thing", "name": "Income limits"},
+        {"@type": "Place", "name": "New Jersey"}
+      ]
+    }
+  ]
+} -->
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{link:}}">Home</a><span>/</span><span>NJ income limits 2026</span></nav>
+  </div>
+</section>
+
+<section class="band tight">
+  <div class="wrap">
+    <div class="section-head" style="max-width:52rem">
+      <span class="eyebrow">NJHMFA · Effective June 17, 2026</span>
+      <h1 style="font-size:clamp(2.1rem,5vw,3.3rem)">New Jersey first-time home buyer income limits for 2026</h1>
+      <p class="lede">In South Jersey, you can earn up to <b>$134,600</b> as a household of one or two, or <b>$154,790</b> with three or more people, and still use New Jersey's first-time buyer mortgage and up to $10,000 in down payment help. Buying in an Urban Target Area raises that to $161,520 and $188,440.</p>
+      <p class="byline">By <a href="{{link:}}#team">Nicholas Rodriguez Jr.</a>, licensed real estate agent in NJ (#1969622) and PA (#RS369752) with Keller Williams Realty Moorestown. Numbers from the <a href="https://www.nj.gov/dca/hmfa/homebuyers-and-renters/docs/FTHB-ConsumerFactSheet.pdf" target="_blank" rel="noopener">NJHMFA First-Time Homebuyer fact sheet</a>, effective June 17, 2026. Updated <time datetime="2026-12-28">December 28, 2026</time>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="2026 limits at a glance">
+  <div class="ledger">
+    <div><b>$134,600</b><span>Income limit, 1-2 people, South Jersey counties</span></div>
+    <div><b>$154,790</b><span>Income limit, 3 or more people, South Jersey counties</span></div>
+    <div><b>$659,386</b><span>Price limit, single-family, Burlington, Camden, Gloucester and Salem</span></div>
+    <div><b>$10,000</b><span>Down payment help in South Jersey ($15,000 in most of North Jersey)</span></div>
+  </div>
+</section>
+
+<section class="band sunk" id="check" aria-labelledby="check-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Check your limit</span>
+      <h2 id="check-title">Pick your county. See your number.</h2>
+      <p class="lede">Every county in New Jersey, from the 2026 NJHMFA tables. Add your household income to see how much room you have.</p>
+    </div>
+    <div class="tool" id="limits">
+      <div class="tool-grid">
+        <div class="fields">
+          <p class="fieldset-title">Where and who</p>
+          <div class="field"><label for="l-cty">County you're buying in</label><select id="l-cty"></select></div>
+          <div class="row2">
+            <div class="field"><label for="l-size">People in your household</label><select id="l-size"><option value="0">1 or 2</option><option value="1">3 or more</option></select></div>
+            <div class="field"><label for="l-uta">In an Urban Target Area?</label><select id="l-uta"><option value="0">No, or not sure</option><option value="1">Yes</option></select></div>
+          </div>
+          <p class="fieldset-title">Optional</p>
+          <div class="field"><label for="l-inc">Your household's yearly income before taxes</label><input id="l-inc" type="number" inputmode="numeric" placeholder="e.g. 95000" step="1000" min="0"></div>
+          <p class="fine" id="l-uta-list"></p>
+        </div>
+        <div>
+          <div class="readout">
+            <div class="big" id="l-limit">$0</div>
+            <div class="biglab">Your 2026 income limit</div>
+            <div class="limit-meter" aria-hidden="true"><i id="l-bar"></i></div>
+            <div class="line-item"><span id="l-room-k">Room under the limit</span><b id="l-room">Add your income</b></div>
+            <div class="line-item"><span>Purchase price limit, single-family home</span><b id="l-price">$0</b></div>
+            <div class="line-item"><span>Purchase price limit, 2-family home</span><b id="l-price2">$0</b></div>
+            <div class="line-item total"><span>Down payment help in this county</span><b id="l-dpa">$0</b></div>
+            <div aria-live="polite" id="l-live" class="skip"></div>
+          </div>
+        </div>
+      </div>
+      <p class="fine"><strong>A first check, not an approval.</strong> A participating NJHMFA lender decides which income counts and whether you qualify. Limits change, usually once a year, so confirm before you count on them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="answers" aria-labelledby="answers-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The full tables</span>
+      <h2 id="answers-title">Everything on the 2026 limits, in plain English</h2>
+    </div>
+    <div class="prose answers">
+      <h2 id="income-limits">What are the NJHMFA income limits for 2026?</h2>
+      <p>NJHMFA (the New Jersey Housing and Mortgage Finance Agency) sets its first-time buyer income limits by county and household size. A household of one or two can earn up to 100% of the area's median income; a household of three or more can earn up to 115%. The same limits apply whether or not you use the down payment help.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Maximum household income, 2026, outside Urban Target Areas</caption>
+          <thead><tr><th scope="col">County</th><th scope="col">1-2 people</th><th scope="col">3+ people</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Atlantic, Burlington, Camden, Cape May, Cumberland, Gloucester, Hudson, Salem, Warren</th><td>$134,600</td><td>$154,790</td></tr>
+            <tr><th scope="row">Essex, Morris, Sussex, Union</th><td>$138,400</td><td>$159,160</td></tr>
+            <tr><th scope="row">Bergen, Passaic</th><td>$139,100</td><td>$159,965</td></tr>
+            <tr><th scope="row">Mercer</th><td>$139,800</td><td>$160,770</td></tr>
+            <tr><th scope="row">Monmouth, Ocean</th><td>$140,600</td><td>$161,690</td></tr>
+            <tr><th scope="row">Hunterdon, Middlesex, Somerset</th><td>$154,800</td><td>$178,020</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="uta">Are the income limits higher in an Urban Target Area?</h2>
+      <p>Yes. If the home is in an Urban Target Area, the limits rise to 120% of area median income for one or two people and 140% for three or more. You also don't have to be a first-time buyer there, as long as you won't own another main home when you close.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Maximum household income, 2026, inside Urban Target Areas</caption>
+          <thead><tr><th scope="col">County</th><th scope="col">1-2 people</th><th scope="col">3+ people</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Atlantic, Burlington, Camden, Cape May, Cumberland, Gloucester, Hudson, Salem, Warren</th><td>$161,520</td><td>$188,440</td></tr>
+            <tr><th scope="row">Essex, Morris, Sussex, Union</th><td>$166,080</td><td>$193,760</td></tr>
+            <tr><th scope="row">Bergen, Passaic</th><td>$166,920</td><td>$194,740</td></tr>
+            <tr><th scope="row">Mercer</th><td>$167,760</td><td>$195,720</td></tr>
+            <tr><th scope="row">Monmouth, Ocean</th><td>$168,720</td><td>$196,840</td></tr>
+            <tr><th scope="row">Hunterdon, Middlesex, Somerset</th><td>$185,760</td><td>$216,720</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Near me, the Urban Target Areas are Berlin, Camden, Cherry Hill, Gloucester City, Pennsauken, Pine Hill and Woodlynne in Camden County, and Burlington, Delran, Palmyra, Washington and Woodland in Burlington County. Not every street in those towns qualifies, so check the exact address with NJHMFA's site evaluator or your lender before you rely on the higher limit.</p>
+
+      <h2 id="price-limits">What are the NJHMFA purchase price limits for 2026?</h2>
+      <p>The home's price has a ceiling too. It depends on the county and how many units the building has, and it is higher in Urban Target Areas. If FHA or VA loan limits are lower, those apply instead.</p>
+      <div class="table-scroll">
+        <table class="data-table wide">
+          <caption>Maximum purchase price, 2026, outside Urban Target Areas</caption>
+          <thead><tr><th scope="col">County</th><th scope="col">1 unit</th><th scope="col">2 units</th><th scope="col">3 units</th><th scope="col">4 units</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cumberland, Mercer, Warren</th><td>$566,355</td><td>$725,146</td><td>$876,496</td><td>$1,089,341</td></tr>
+            <tr><th scope="row">Burlington, Camden, Gloucester, Salem</th><td>$659,386</td><td>$844,112</td><td>$1,020,363</td><td>$1,268,078</td></tr>
+            <tr><th scope="row">Atlantic, Cape May</th><td>$764,069</td><td>$978,144</td><td>$1,182,333</td><td>$1,469,388</td></tr>
+            <tr><th scope="row">Bergen, Essex, Hudson, Hunterdon, Middlesex, Monmouth, Morris, Ocean, Passaic, Somerset, Sussex, Union</th><td>$1,306,975</td><td>$1,673,445</td><td>$2,022,730</td><td>$2,513,895</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table wide">
+          <caption>Maximum purchase price, 2026, inside Urban Target Areas</caption>
+          <thead><tr><th scope="col">County</th><th scope="col">1 unit</th><th scope="col">2 units</th><th scope="col">3 units</th><th scope="col">4 units</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cumberland, Mercer, Warren</th><td>$692,211</td><td>$886,290</td><td>$1,071,272</td><td>$1,331,417</td></tr>
+            <tr><th scope="row">Burlington, Camden, Gloucester, Salem</th><td>$805,916</td><td>$1,031,692</td><td>$1,247,111</td><td>$1,549,873</td></tr>
+            <tr><th scope="row">Atlantic, Cape May</th><td>$933,863</td><td>$1,195,510</td><td>$1,445,073</td><td>$1,795,918</td></tr>
+            <tr><th scope="row">Bergen, Essex, Hudson, Hunterdon, Middlesex, Monmouth, Morris, Ocean, Passaic, Somerset, Sussex, Union</th><td>$1,597,413</td><td>$2,045,321</td><td>$2,472,226</td><td>$3,072,539</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="changes">What changed from the 2025 limits?</h2>
+      <p>In most of South Jersey, the income limit went up and the price limit came down. Under the limits NJHMFA posted on July 28, 2025, a one- or two-person household in Burlington, Camden, Gloucester, Salem or Atlantic County could earn up to $131,700, and $151,455 with three or more people. In 2026 those are $134,600 and $154,790. The single-family price limit in Burlington, Camden, Gloucester and Salem went the other way, from $692,456 to $659,386. If you were pre-approved last year near the old ceiling, ask your lender to re-check.</p>
+
+      <h2 id="down-payment-help">How much down payment help comes with it?</h2>
+      <p>Up to $10,000 in Atlantic, Burlington, Camden, Cape May, Cumberland, Gloucester, Salem, Sussex and Warren counties, and up to $15,000 in Bergen, Essex, Hudson, Hunterdon, Mercer, Middlesex, Monmouth, Morris, Ocean, Passaic, Somerset and Union. It can go toward your down payment and closing costs. It's a loan with no interest and no monthly payment, forgiven after five years if you keep living in the home and don't sell or refinance the first mortgage. You can use it once, and it can't cover closing costs the seller normally pays or make up an appraisal shortfall.</p>
+
+      <h2 id="what-else">What else do I need to qualify besides the income limit?</h2>
+      <ul class="checklist">
+        <li>No ownership of a main home in the past three years, unless you're a qualified veteran or buying in an Urban Target Area.</li>
+        <li>You move in as your main home within 60 days of closing.</li>
+        <li>A single-family home, condo, townhome, a manufactured home fixed to land you own, or a 2-4 unit building where you live in one unit.</li>
+        <li>The lender's credit score and debt-to-income rules. NJHMFA doesn't publish one score for everyone, so ask.</li>
+        <li>You apply through a participating NJHMFA lender, not through the state.</li>
+      </ul>
+
+      <h2 id="whose-income">Whose income counts toward the limit?</h2>
+      <p>Your lender works that out from your documents, and it can include more than the income you'd use to qualify for the loan. Before you apply, ask the lender exactly which household members' income they will count, and bring pay stubs, W-2s and tax returns for everyone on the loan. If you're close to the limit, that conversation matters more than anything on this page.</p>
+
+      <h2 id="agent">Who can help me use this in South Jersey?</h2>
+      <p>I'm Nick Rodriguez, a Keller Williams agent in Moorestown, and most of my 41 closings since 2019 sit between $120,000 and $310,000, which is the price range these programs are built for. I'm not a lender, but I work with lenders who close NJHMFA loans often. Call <a href="tel:+18568884334">856-888-4334</a>, answered 24/7, text my cell at <a href="sms:+17249688824">724-968-8824</a>, or <a href="https://cal.com/nicholas-rodriguez-jr-r5sia3/30min" target="_blank" rel="noopener">book a 30-minute call</a>. For the rest of the process, read the <a href="{{link:first-time-home-buyer/}}#answers">first-time buyer guide for Camden County</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band sunk">
+  <div class="wrap two-col">
+    <div class="section-head" style="margin:0">
+      <span class="eyebrow">Next step</span>
+      <h2>Under the limit? Find out what it buys.</h2>
+    </div>
+    <div class="prose">
+      <p>Qualifying is half of it. The other half is the monthly payment, and New Jersey property taxes change that more than most buyers expect.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="{{link:}}#payment">Run the payment calculator</a><a class="btn btn-ghost" href="{{link:how-much-house-can-i-afford-in-moorestown/}}">Buying in Moorestown?</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Quick answers</h2>
+    </div>
+    <div class="faq">
+      <details><summary>What is the NJ first-time home buyer income limit in Camden County for 2026?</summary><div class="answer"><p>$134,600 for a household of one or two people and $154,790 for three or more, under NJHMFA's limits effective June 17, 2026. In Camden County's Urban Target Areas, which include Camden, Cherry Hill, Pennsauken, Gloucester City, Berlin, Pine Hill and Woodlynne, the limits are $161,520 and $188,440.</p></div></details>
+      <details><summary>What is the NJ first-time home buyer income limit in Burlington County for 2026?</summary><div class="answer"><p>The same as Camden County: $134,600 for one or two people and $154,790 for three or more. In Burlington County's Urban Target Areas, which include Burlington, Delran, Palmyra, Washington and Woodland, they rise to $161,520 and $188,440.</p></div></details>
+      <details><summary>What is the most I can pay for a house with NJHMFA in South Jersey?</summary><div class="answer"><p>For a single-family home in Burlington, Camden, Gloucester or Salem County, $659,386, or $805,916 in an Urban Target Area. Atlantic and Cape May allow $764,069. If FHA or VA loan limits are lower, those apply.</p></div></details>
+      <details><summary>Are these the same as the NJ affordable housing income limits?</summary><div class="answer"><p>No. Deed-restricted affordable homes and apartments use separate, lower regional limits that NJHMFA also publishes. The limits on this page are for NJHMFA's First-Time Homebuyer mortgage and down payment help, which you can use on regular homes for sale.</p></div></details>
+      <details><summary>When do the limits change?</summary><div class="answer"><p>Usually once a year, when new area median incomes come out. The 2026 limits took effect June 17, 2026 and replaced the July 28, 2025 limits. I update this page when NJHMFA posts new ones.</p></div></details>
+    </div>
+  </div>
+</section>

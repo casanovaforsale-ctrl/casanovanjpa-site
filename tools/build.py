@@ -128,6 +128,8 @@ def footer():
         <li><a href="https://nickjr.kw.com/" target="_blank" rel="noopener">Search homes for sale</a></li>
         <li><a href="{{{{link:blog/}}}}">Blog</a></li>
         <li><a href="{{{{link:first-time-home-buyer/}}}}">First-time buyer guide</a></li>
+        <li><a href="{{{{link:nj-first-time-home-buyer-income-limits/}}}}">NJ income limits 2026</a></li>
+        <li><a href="{{{{link:how-much-house-can-i-afford-in-moorestown/}}}}">What can I afford in Moorestown?</a></li>
         <li><a href="{{{{link:Moving-to-moorestown/}}}}">Moving to Moorestown guide</a></li>
         <li><a href="{{{{link:openhouse-waitlist-sign-up/}}}}">Open House app for agents</a></li>
         <li><a href="{{{{link:}}}}#faq">FAQ</a></li>
