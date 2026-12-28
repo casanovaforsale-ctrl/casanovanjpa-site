@@ -528,3 +528,26 @@ p { margin: 0; }
 .answers h2:first-child { margin-top: 0; }
 .steps { padding-left: 1.4rem; margin: 0; display: grid; gap: .7rem; }
 .steps li::marker { color: var(--brass); font-weight: 700; }
+
+/* ---- Data tables and limit/affordability tools ---------------------------- */
+.table-scroll { overflow-x: auto; margin: 1rem 0 1.4rem; -webkit-overflow-scrolling: touch; }
+.data-table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums lining-nums; }
+.data-table.wide { min-width: 40rem; }
+.data-table caption { text-align: left; font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); padding-bottom: .6rem; max-width: calc(100vw - 2.5rem); }
+.data-table th, .data-table td { padding: .65rem .7rem; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: top; }
+.data-table thead th { font-size: .78rem; font-weight: 700; letter-spacing: .03em; color: var(--mute); border-bottom-color: var(--ink); white-space: nowrap; }
+.data-table th:first-child { text-align: left; padding-left: 0; }
+.data-table tbody th { font-weight: 500; color: var(--ink); max-width: 22rem; min-width: 9rem; }
+.data-table td { font-weight: 600; white-space: nowrap; }
+.data-table tbody tr { transition: background-color .2s ease; }
+.data-table tbody tr:hover { background: var(--sunk); }
+.limit-meter { height: 8px; border-radius: 99px; background: rgb(255 255 255 / .14); overflow: hidden; margin: -.4rem 0 1rem; }
+.limit-meter i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--ok); transition: width .7s cubic-bezier(.2,.8,.2,1), background-color .3s ease; }
+.limit-meter i.is-over { background: var(--bad); }
+.afford-scale { margin: 1.6rem 0 2.4rem; padding-top: 2.4rem; }
+.afford-track { position: relative; height: 14px; border-radius: 99px; background: var(--sunk); border: 1px solid var(--rule); }
+.afford-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--brass-soft), var(--brass)); transition: width .8s cubic-bezier(.2,.8,.2,1); }
+.afford-mark { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--ink); transition: left .6s ease; }
+.afford-mark em { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-family: var(--mono); font-size: .66rem; letter-spacing: .04em; color: var(--mute); }
+.afford-mark.is-avg em { bottom: auto; top: calc(100% + 4px); }
+.sources { padding-left: 1.1rem; display: grid; gap: .4rem; font-size: .9rem; }

@@ -170,6 +170,91 @@
     runDeal();
   }
 
+  /* ---- NJHMFA 2026 income limit checker ---------------------------------- */
+  var limits = $("#limits");
+  if (limits) {
+    // [1-2 people, 3+ people, UTA 1-2, UTA 3+] from the NJHMFA fact sheet effective June 17, 2026
+    var INC = {
+      s: [134600, 154790, 161520, 188440], e: [138400, 159160, 166080, 193760], b: [139100, 159965, 166920, 194740],
+      m: [139800, 160770, 167760, 195720], o: [140600, 161690, 168720, 196840], h: [154800, 178020, 185760, 216720]
+    };
+    // [1 unit, 2 units, UTA 1 unit, UTA 2 units]
+    var PRICE = {
+      c: [566355, 725146, 692211, 886290], s: [659386, 844112, 805916, 1031692],
+      a: [764069, 978144, 933863, 1195510], n: [1306975, 1673445, 1597413, 2045321]
+    };
+    var UTA = {
+      Burlington: "Burlington, Delran, Palmyra, Washington and Woodland",
+      Camden: "Berlin, Camden, Cherry Hill, Gloucester City, Pennsauken, Pine Hill and Woodlynne"
+    };
+    // name, income group, price group, down payment help
+    var NJ = [
+      ["Atlantic", "s", "a", 10000], ["Bergen", "b", "n", 15000], ["Burlington", "s", "s", 10000], ["Camden", "s", "s", 10000],
+      ["Cape May", "s", "a", 10000], ["Cumberland", "s", "c", 10000], ["Essex", "e", "n", 15000], ["Gloucester", "s", "s", 10000],
+      ["Hudson", "s", "n", 15000], ["Hunterdon", "h", "n", 15000], ["Mercer", "m", "c", 15000], ["Middlesex", "h", "n", 15000],
+      ["Monmouth", "o", "n", 15000], ["Morris", "e", "n", 15000], ["Ocean", "o", "n", 15000], ["Passaic", "b", "n", 15000],
+      ["Salem", "s", "s", 10000], ["Somerset", "h", "n", 15000], ["Sussex", "e", "n", 10000], ["Union", "e", "n", 15000],
+      ["Warren", "s", "c", 10000]
+    ];
+    var lc = $("#l-cty");
+    NJ.forEach(function (c, i) { var o = document.createElement("option"); o.value = i; o.textContent = c[0] + " County"; lc.appendChild(o); });
+    lc.value = 3;
+    var runLimits = function () {
+      var c = NJ[+lc.value], big = +$("#l-size").value, uta = +$("#l-uta").value;
+      var lim = INC[c[1]][big + 2 * uta], pr = PRICE[c[2]];
+      var inc = num("l-inc");
+      set("l-limit", money(lim));
+      set("l-price", money(pr[2 * uta])); set("l-price2", money(pr[1 + 2 * uta]));
+      set("l-dpa", "Up to " + money(c[3]));
+      var bar = $("#l-bar");
+      if (inc > 0) {
+        var room = lim - inc;
+        set("l-room-k", room >= 0 ? "Room under the limit" : "Over the limit by");
+        set("l-room", money(Math.abs(room)));
+        bar.style.width = Math.min(100, inc / lim * 100) + "%";
+        bar.classList.toggle("is-over", room < 0);
+      } else {
+        set("l-room-k", "Room under the limit"); set("l-room", "Add your income");
+        bar.style.width = "0"; bar.classList.remove("is-over");
+      }
+      var list = UTA[c[0]];
+      set("l-uta-list", list ? "Urban Target Areas in " + c[0] + " County: " + list + ". Parts of a town may not qualify; check the address." :
+        "Ask your lender or use NJHMFA's site evaluator to see if an address is in an Urban Target Area.");
+      set("l-live", "Income limit " + money(lim));
+    };
+    $$("select, input", limits).forEach(function (el) { el.addEventListener("input", runLimits); el.addEventListener("change", runLimits); });
+    runLimits();
+  }
+
+  /* ---- Moorestown: how much house can you afford ------------------------- */
+  var aff = $("#aff");
+  if (aff) {
+    var AVG = 903773, HMFA = 659386;
+    var runAff = function () {
+      var inc = num("a-inc") / 12, debt = num("a-debt"), down = num("a-down") / 100, rate = num("a-rate");
+      var budget = Math.max(0, Math.min(inc * 0.28, inc * 0.36 - debt));
+      var loanK = (1 - down) * payment(1, rate, 30);
+      var pmiK = down < 0.2 ? (1 - down) * num("a-pmi") / 100 / 12 : 0;
+      var perDollar = loanK + num("a-tax") / 100 / 12 + num("a-ins") / 100 / 12 + pmiK;
+      var price = perDollar > 0 ? Math.floor(budget / perDollar / 1000) * 1000 : 0;
+      set("a-price", money(price));
+      set("a-pay", money(price * perDollar));
+      set("a-pi", money(price * loanK));
+      set("a-taxm", money(price * num("a-tax") / 100 / 12));
+      set("a-insm", money(price * (num("a-ins") / 100 / 12 + pmiK)));
+      set("a-cash", money(price * (down + 0.03)));
+      var top = Math.max(1200000, price * 1.1);
+      $("#a-fill").style.width = Math.min(100, price / top * 100) + "%";
+      $("#a-mark-hmfa").style.left = (HMFA / top * 100) + "%";
+      $("#a-mark-avg").style.left = (AVG / top * 100) + "%";
+      set("a-note", price >= AVG ? "That covers the average Moorestown sale price." :
+        "That is " + money(AVG - price) + " under the average Moorestown sale. Many homes sell below the average, so ask me what has sold near your number.");
+      set("a-live", "About the most you can pay: " + money(price));
+    };
+    $$("input", aff).forEach(function (el) { el.addEventListener("input", runAff); });
+    runAff();
+  }
+
   /* ---- Contact form ------------------------------------------------------ */
   var form = $("#contact-form");
   if (form) {
