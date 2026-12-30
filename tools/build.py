@@ -98,7 +98,7 @@ def header(current):
   </div></div>
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="{{{{link:}}}}">
-      <img src="{{{{root}}}}assets/img/logo.webp" alt="" width="44" height="44">
+      <img src="{{{{root}}}}assets/img/logo-88.webp" alt="" width="44" height="44">
       <span><span class="brand-name">Casanova Group</span><span class="brand-sub">Nicholas Rodriguez Jr. · Realtor</span></span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
@@ -118,13 +118,13 @@ def footer():
         <p>Buyer, seller and investor representation across seven counties in South Jersey and Philadelphia.</p>
         <a class="pref-source" href="https://www.google.com/preferences/source?q=casanovanjpa.com" target="_blank" rel="noopener">{GOOGLE_G}<span>Add us as a preferred source on Google</span></a>
       </div>
-      <div><h4>Reach Nick</h4><ul>
+      <div><h2 class="foot-h">Reach Nick</h2><ul>
         <li><a href="tel:+18568884334">{PHONE_247}</a> (24/7)</li>
         <li><a href="tel:+17249688824">{PHONE_CELL}</a> (cell)</li>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li><a href="https://cal.com/nicholas-rodriguez-jr-r5sia3/30min" target="_blank" rel="noopener">Book a 30-minute call</a></li>
       </ul></div>
-      <div><h4>Explore</h4><ul>
+      <div><h2 class="foot-h">Explore</h2><ul>
         <li><a href="https://nickjr.kw.com/" target="_blank" rel="noopener">Search homes for sale</a></li>
         <li><a href="{{{{link:blog/}}}}">Blog</a></li>
         <li><a href="{{{{link:first-time-home-buyer/}}}}">First-time buyer guide</a></li>
@@ -136,7 +136,7 @@ def footer():
         <li><a href="{{{{link:privacy/}}}}">Privacy policy</a></li>
         <li><a href="#" data-cookie-open>Cookie choices</a></li>
       </ul></div>
-      <div><h4>Follow</h4><ul>{social}</ul></div>
+      <div><h2 class="foot-h">Follow</h2><ul>{social}</ul></div>
     </div>
     <div class="legal">
       <p>Nicholas Rodriguez Jr., Sales Agent. NJ Lic #1969622 | PA Lic #RS369752. Keller Williams Realty, 513 S Lenola Rd, Ste 200, Moorestown NJ 08057. Office {PHONE_OFFICE}. Each office independently owned and operated.</p>
@@ -149,7 +149,8 @@ def footer():
 <div class="cookie" id="cookie" role="dialog" aria-label="Cookies" hidden>
   <p>This site uses Google Analytics cookies to count visits, and Google Ads and Meta tags to measure our ads. You can say no and everything still works.</p>
   <div class="btn-row"><button class="btn btn-primary" id="cookie-yes" type="button">Accept</button><button class="btn btn-ghost" id="cookie-no" type="button">Reject</button></div>
-</div>"""
+</div>
+<script>try{{var c=localStorage.getItem("cg-cookies");if(c!=="yes"&&c!=="no")document.getElementById("cookie").hidden=false}}catch(e){{}}</script>"""
 
 
 def layout(meta, body):
@@ -174,6 +175,7 @@ def layout(meta, body):
                            "item": SITE + "/" + "/".join(parts[: i + 1]) + "/"})
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs})
     ld_html = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    canonical = "" if meta.get("noindex") else f'<link rel="canonical" href="{url}">'
     robots = '<meta name="robots" content="noindex">' if meta.get("noindex") else '<meta name="robots" content="index, follow, max-image-preview:large">'
     return f"""<!doctype html>
 <html lang="en">
@@ -186,7 +188,7 @@ def layout(meta, body):
 <meta name="keywords" content="{meta.get('keywords', 'South Jersey realtor, Moorestown realtor, Camden County real estate agent, first-time home buyer NJ, Philadelphia realtor, real estate investor South Jersey, Keller Williams Moorestown')}">
 <meta name="author" content="Nicholas Rodriguez Jr.">
 {robots}
-<link rel="canonical" href="{url}">
+{canonical}
 <meta property="og:type" content="{meta.get('ogtype', 'website')}">
 <meta property="og:site_name" content="Casanova Group · Nicholas Rodriguez Jr.">
 <meta property="og:title" content="{meta.get('ogtitle', title)}">
@@ -204,6 +206,8 @@ def layout(meta, body):
 <link rel="icon" href="{{{{root}}}}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{{{{root}}}}apple-touch-icon.png">
 <link rel="manifest" href="{{{{root}}}}site.webmanifest">
+<link rel="preload" href="{{{{root}}}}assets/fonts/urbanist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{{{root}}}}assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{{{root}}}}assets/css/fonts.css">
 <link rel="stylesheet" href="{{{{root}}}}assets/css/site.css">
 {ld_html}
@@ -218,6 +222,21 @@ def layout(meta, body):
 </body>
 </html>
 """
+
+
+def add_srcset(html):
+    """Give big photos a 800px-wide variant so phones download less."""
+    def fix(m):
+        tag = m.group(0)
+        if "srcset=" in tag:
+            return tag
+        src = re.search(r'src="(\{\{root\}\}assets/img/([\w-]+)\.webp)"', tag)
+        if not src or not (STATIC / "assets" / "img" / (src.group(2) + "-800.webp")).exists():
+            return tag
+        w = re.search(r'width="(\d+)"', tag)
+        small = src.group(1).replace(".webp", "-800.webp")
+        return tag.replace(src.group(0), f'{src.group(0)} srcset="{small} 800w, {src.group(1)} {w.group(1)}w" sizes="(max-width: 860px) 100vw, 50vw"')
+    return re.sub(r"<img\b[^>]*>", fix, html)
 
 
 def resolve(html, depth, preview, absolute=False):
@@ -245,7 +264,12 @@ def main():
         if not m:
             raise SystemExit(f"{f.name}: missing <!--meta {{...}} --> block")
         meta = json.loads(m.group(1))
-        body = re.sub(r"\{\{include:([^}]+)\}\}", lambda i: (SRC.parent / "partials" / i.group(1)).read_text(encoding="utf-8"), raw[m.end():])
+        body = raw[m.end():]
+        for _ in range(3):  # partials may include other partials
+            body = re.sub(r"\{\{include:([^}]+)\}\}", lambda i: (SRC.parent / "partials" / i.group(1)).read_text(encoding="utf-8"), body)
+        # a page's "related guides" list should not link to the page itself
+        body = re.sub(r'\s*<a href="\{\{link:' + re.escape(meta["path"]) + r'\}\}">[^<]*<span>.*?</span></a>', "", body)
+        body = add_srcset(body)
         pages.append((meta, body))
 
     for out_name, preview in (("docs", False), ("preview", True)):

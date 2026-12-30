@@ -9,7 +9,7 @@
   --ink-soft: #3b4b57;
   --mute: #5f6b74;
   --rule: #dcd8cf;
-  --brass: #94701f;
+  --brass: #7f5f17;
   --brass-soft: #b98f3c;
   --wine: #8a2b32;
   --navy: #0f2533;
@@ -88,7 +88,7 @@ p { margin: 0; }
 .band.navy .lede { color: var(--on-navy-mute); }
 .prose { max-width: 66ch; display: grid; gap: 1.05rem; }
 .prose h2 { margin-top: 1.4rem; font-size: var(--step-2); }
-.prose h3 { margin-top: 1rem; font-size: var(--step-1); font-family: var(--body); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.prose h3, .prose .as-h3 { margin-top: 1rem; font-size: var(--step-1); font-family: var(--body); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .section-head { display: grid; gap: .9rem; margin-bottom: clamp(2rem, 4vw, 3rem); max-width: 760px; }
 
 /* Buttons */
@@ -277,7 +277,8 @@ p { margin: 0; }
 .contact-list a:hover { color: var(--brass-soft); }
 .contact-list small { color: var(--on-navy-mute); font-size: .85rem; }
 .form-card { background: var(--surface); color: var(--ink); border-radius: 8px; padding: clamp(1.3rem, 3vw, 2rem); display: grid; gap: 1rem; }
-.form-card h3 { font-size: var(--step-2); }
+.form-card h3, .form-card .form-title { font-size: var(--step-2); }
+.band.navy .form-card h3, .band.navy .form-card .form-title { color: var(--ink); }
 .form-status { font-weight: 600; font-size: .95rem; min-height: 1.4em; }
 .form-status.ok { color: var(--ok); } .form-status.err { color: var(--bad); }
 .hp { position: absolute; left: -9999px; }
@@ -318,7 +319,7 @@ p { margin: 0; }
 .site-footer .wrap { padding-block: 3.5rem 2rem; display: grid; gap: 2.5rem; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 2rem; }
 @media (max-width: 860px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-grid > :first-child { grid-column: 1 / -1; } }
-.site-footer h4 { color: var(--on-navy); font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; margin-bottom: .9rem; }
+.site-footer .foot-h { color: var(--on-navy); font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; margin-bottom: .9rem; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .site-footer a { color: var(--on-navy); text-decoration: none; }
 .site-footer a:hover { color: var(--brass-soft); }
@@ -551,3 +552,15 @@ p { margin: 0; }
 .afford-mark em { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-family: var(--mono); font-size: .66rem; letter-spacing: .04em; color: var(--mute); }
 .afford-mark.is-avg em { bottom: auto; top: calc(100% + 4px); }
 .sources { padding-left: 1.1rem; display: grid; gap: .4rem; font-size: .9rem; }
+
+/* Author box and related guides */
+.author-box { display: grid; grid-template-columns: 96px 1fr; gap: 1.2rem; align-items: start; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1.3rem; margin-top: 2rem; max-width: 760px; }
+.author-box img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.author-box .foot-label { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); display: block; margin-bottom: .3rem; }
+.author-box h2 { font-size: var(--step-1); margin-bottom: .4rem; }
+.author-box p { margin: .3rem 0; font-size: .95rem; color: var(--ink-soft); }
+.related-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.related-guides a { display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.1rem; text-decoration: none; color: var(--ink); font-weight: 600; }
+.related-guides a span { display: block; font-weight: 400; font-size: .9rem; color: var(--ink-soft); margin-top: .3rem; }
+.related-guides a:hover { border-color: var(--brass); }
+@media (max-width: 520px) { .author-box { grid-template-columns: 1fr; } }
