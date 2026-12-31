@@ -3,6 +3,8 @@
 Static site for Nicholas Rodriguez Jr. / Casanova Group, built to be hosted on GitHub Pages.
 
 - `src/pages/` holds each page's content. `tools/build.py` wraps them in the shared header, footer and SEO tags.
+- `src/partials/` holds shared blocks pulled in with `{{include:name.html}}`: the author box, the related-guides list and the coverage map.
+- Big photos in `static/assets/img/` can have an 800px-wide `-800.webp` copy. The build adds `srcset` for any photo that has one, so phones load the smaller file.
 - `static/` holds the CSS, JavaScript, images, icons, `CNAME`, `robots.txt` and the web manifest.
 - Run `python3 tools/build.py`. It writes `docs/`, which is what GitHub Pages serves (Settings → Pages → Deploy from branch → `main` / `/docs`), and `preview/`, which you can open straight from disk.
 
